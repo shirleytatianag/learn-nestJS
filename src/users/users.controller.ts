@@ -1,8 +1,7 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
-import { CreateUserDto } from './user.dto';
-import { UpdateUserDto } from './update.dto';
-import { User } from './user.model';
-import { UsersService } from './users.service';
+import {Body, Controller, Delete, Get, Param, Post, Put} from '@nestjs/common';
+import {CreateUserDto} from './user.dto';
+import {UpdateUserDto} from './update.dto';
+import {UsersService} from './users.service';
 
 
 @Controller('users')
@@ -14,7 +13,9 @@ export class UsersController {
   }
 
   @Get()
-  getUsers(): User[]{
+  getUsers(){
+    // const myVar = this.configService.get('MY_VAR', { infer: true });
+    // console.log('MY_VAR:', myVar);
     return this.userService.findAll();
   }
 
