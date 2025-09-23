@@ -1,6 +1,5 @@
 import {Body, Controller, Delete, Get, Param, Post, Put} from '@nestjs/common';
-import {CreateUserDto} from './user.dto';
-import {UpdateUserDto} from './update.dto';
+import {CreateUserDto, UpdateUserDto} from './dto/user.dto';
 import {UsersService} from './users.service';
 
 

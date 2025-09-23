@@ -1,6 +1,5 @@
-import {ForbiddenException, Injectable, NotFoundException} from '@nestjs/common';
-import {CreateUserDto} from './user.dto';
-import {UpdateUserDto} from './update.dto';
+import {BadRequestException, ForbiddenException, Injectable, NotFoundException} from '@nestjs/common';
+import {CreateUserDto, UpdateUserDto} from './dto/user.dto';
 import {User} from "./entity/user.entity";
 import {InjectRepository} from "@nestjs/typeorm";
 import {Repository} from "typeorm";
@@ -14,7 +13,9 @@ export class UsersService {
   }
 
   async findAll() {
-    return await this.userRepository.find();
+    return await this.userRepository.find({
+      relations: ['profile']
+    });
   }
 
   async getUserById(id: string) {
@@ -27,24 +28,40 @@ export class UsersService {
 
 
   async create(user: CreateUserDto) {
-    return await this.userRepository.save(user);
+    try {
+      return await this.userRepository.save(user)
+    } catch {
+      throw new BadRequestException("Error creating user")
+    }
   }
 
   async update(id: string, user: UpdateUserDto) {
-    const userSearched: User = await this.findOne(id);
-    const updatedUser: User = this.userRepository.merge(userSearched, user);
-    await this.userRepository.save(updatedUser)
-    return userSearched;
+    try {
+      const userSearched: User = await this.findOne(id);
+      const updatedUser: User = this.userRepository.merge(userSearched, user);
+      await this.userRepository.save(updatedUser)
+    } catch (e) {
+      console.log('Error updating user', e)
+      throw new BadRequestException('Error updating user')
+    }
+
   }
 
   async delete(id: string) {
-    const user = await this.findOne(id);
-    await this.userRepository.delete(user.id)
-    return {message: 'User deleted successfully'};
+    try {
+      await this.userRepository.delete(id)
+      return {message: 'User deleted successfully'};
+    } catch {
+      throw new BadRequestException('Error deleting user')
+    }
+
   }
 
   private async findOne(id: string) {
-    const user: User | null = await this.userRepository.findOneBy({id});
+    const user: User | null = await this.userRepository.findOne({
+      where: {id},
+      relations: ['profile']
+    });
     if (!user) {
       throw new NotFoundException('User not found');
     }
