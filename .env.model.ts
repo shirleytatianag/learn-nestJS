@@ -5,4 +5,5 @@ export interface Env {
   DATABASE_USERNAME: string;
   DATABASE_PASSWORD: string;
   DATABASE_HOST: string;
+  JWT_SECRET: string;
 }

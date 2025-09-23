@@ -4,6 +4,7 @@ import {UsersModule} from './users/users.module';
 import {TypeOrmModule} from "@nestjs/typeorm";
 import {Env} from "../.env.model";
 import { PostsModule } from './posts/posts.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -17,12 +18,13 @@ import { PostsModule } from './posts/posts.module';
         password: configService.get("DATABASE_PASSWORD", {infer:true}),
         database: configService.get("DATABASE_NAME", {infer:true}),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
       }),
       inject: [ConfigService],
     }),
     UsersModule,
-    PostsModule],
+    PostsModule,
+    AuthModule],
 })
 export class AppModule {
 }

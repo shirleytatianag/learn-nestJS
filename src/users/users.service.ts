@@ -1,6 +1,6 @@
 import {BadRequestException, ForbiddenException, Injectable, NotFoundException} from '@nestjs/common';
 import {CreateUserDto, UpdateUserDto} from './dto/user.dto';
-import {User} from "./entity/user.entity";
+import {User} from "./entities/user.entity";
 import {InjectRepository} from "@nestjs/typeorm";
 import {Repository} from "typeorm";
 
@@ -29,8 +29,9 @@ export class UsersService {
 
   async create(user: CreateUserDto) {
     try {
-      return await this.userRepository.save(user)
-    } catch {
+      return await this.userRepository.save(this.userRepository.create(user))
+    } catch (e){
+      console.log('Error creating user', e)
       throw new BadRequestException("Error creating user")
     }
   }
@@ -66,6 +67,10 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
     return user;
+  }
+
+  async getUserByEmail(email: string): Promise<User | null> {
+    return this.userRepository.findOne({where: {email: email}});
   }
 
 }
