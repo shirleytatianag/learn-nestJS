@@ -1,6 +1,7 @@
 import {Body, Controller, Delete, Get, Param, Post, Put} from '@nestjs/common';
 import {CreateUserDto, UpdateUserDto} from './dto/user.dto';
 import {UsersService} from './users.service';
+import {ApiOperation} from "@nestjs/swagger";
 
 
 @Controller('users')
@@ -11,30 +12,33 @@ export class UsersController {
   ) {
   }
 
+  @ApiOperation({summary: 'Get all users'})
   @Get()
-  getUsers(){
-    // const myVar = this.configService.get('MY_VAR', { infer: true });
-    // console.log('MY_VAR:', myVar);
+  getUsers() {
     return this.userService.findAll();
   }
 
+  @ApiOperation({summary: 'Get user by id'})
   @Get(':id')
   getUserById(@Param('id') id: string) {
     return this.userService.getUserById(id);
   }
 
+  @ApiOperation({summary: 'Create user'})
   @Post()
-  createUser( @Body() request: CreateUserDto) {
+  createUser(@Body() request: CreateUserDto) {
     return this.userService.create(request);
   }
 
+  @ApiOperation({summary: 'Delete user'})
   @Delete(':id')
-  deleteUser(@Param('id') id: string)  {
-    this.userService.delete(id)
+  deleteUser(@Param('id') id: string) {
+    return this.userService.delete(id)
   }
 
+  @ApiOperation({summary: 'Update user'})
   @Put(':id')
-  updateUser(@Param('id') id: string, @Body() request: UpdateUserDto)  {
+  updateUser(@Param('id') id: string, @Body() request: UpdateUserDto) {
     return this.userService.update(id, request);
   }
 }

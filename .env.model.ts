@@ -6,4 +6,5 @@ export interface Env {
   DATABASE_PASSWORD: string;
   DATABASE_HOST: string;
   JWT_SECRET: string;
+  OPEN_AI_KEY: string;
 }

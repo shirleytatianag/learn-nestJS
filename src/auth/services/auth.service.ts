@@ -23,7 +23,7 @@ export class AuthService {
     return user;
   }
 
-  generateToken(user: User) {
+  generateToken(user: User): string {
     return this.jwtService.sign({ sub: user.id});
   }
 
