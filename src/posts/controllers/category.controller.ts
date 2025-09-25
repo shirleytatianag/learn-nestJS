@@ -3,6 +3,7 @@ import {CreateCategoryDto} from "../dto/create-category.dto";
 import {UpdateCategoryDto} from "../dto/update-category.dto";
 import {CategoryService} from "../services/category.service";
 import {PostsService} from "../services/posts.service";
+import {CategoryResponseDto} from "../dto/category-response.dto";
 
 @Controller('category')
 export class CategoryController {
@@ -18,7 +19,7 @@ export class CategoryController {
   }
 
   @Get()
-  findAll() {
+  findAll(): Promise<CategoryResponseDto[]> {
     return this.categoryService.findAll();
   }
 

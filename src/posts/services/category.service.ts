@@ -4,6 +4,7 @@ import {Category} from "../entities/category.entity";
 import {Repository} from "typeorm";
 import {CreateCategoryDto} from "../dto/create-category.dto";
 import {UpdateCategoryDto} from "../dto/update-category.dto";
+import {CategoryResponseDto} from "../dto/category-response.dto";
 
 @Injectable()
 export class CategoryService {
@@ -12,8 +13,13 @@ export class CategoryService {
     private categoriesRepository: Repository<Category>,
   ) {}
 
-  async findAll() {
-    return await this.categoriesRepository.find();
+  async findAll(): Promise<CategoryResponseDto[]> {
+    const categories = await this.categoriesRepository.find();
+    return categories.map((category) => ({
+      id: category.id,
+      name: category.name,
+      description: category.description,
+    }));
   }
 
   async findOne(id: string) {
